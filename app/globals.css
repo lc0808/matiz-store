@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+
+:root {
+  --paper: #ffffff;
+  --ink: #141414;
+  --soft: #5b5b5b;
+  --mist: #f0f0ef;
+  --error: #b3261e;
+  --tone: var(--paper);
+  --tone-ink: var(--ink);
+  --header: 4.5rem;
+  --dock: 0rem;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+:root:has([data-dock]) {
+  --dock: 4.5rem;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-mist: var(--mist);
+  --color-error: var(--error);
+  --color-tone: var(--tone);
+  --color-tone-ink: var(--tone-ink);
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --text-*: initial;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.1875rem;
+  --text-heading: 1.5rem;
+  --text-brand: 1.75rem;
+  --text-subtitle: 2rem;
+  --text-title: clamp(2.25rem, 5vw, 4.5rem);
+  --text-title--line-height: 0.95;
+  --text-title--letter-spacing: -0.045em;
+  --text-product: clamp(3.25rem, 7.2vw, 7rem);
+  --text-product--line-height: 0.86;
+  --text-product--letter-spacing: -0.055em;
+  --text-display: clamp(3.25rem, min(9.4vw, 15svh), 9.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.055em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: var(--text-body);
+    line-height: 1.45;
+    padding-bottom: var(--dock);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+}
+
+@utility condensed {
+  font-stretch: 75%;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@utility tone-shift {
+  transition:
+    background-color 500ms,
+    color 300ms;
+}
+
+@utility stage-height {
+  @media (width >= 64rem) {
+    height: calc(100svh - var(--header) - var(--dock));
+    min-height: 36rem;
+  }
+}
+
+@utility photo-height {
+  @media (width >= 64rem) {
+    height: calc(100svh - var(--header) - var(--dock));
+    min-height: 38rem;
+  }
+}
+
+@utility link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@utility photo-enter {
+  animation: photo-enter 400ms var(--ease-out);
+}
+
+@utility drawer-enter {
+  &[open] {
+    animation: drawer-enter 280ms var(--ease-out);
+  }
+}
+
+@utility dock-enter {
+  animation: dock-enter 280ms var(--ease-out);
+}
+
+@keyframes photo-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes dock-enter {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
