@@ -3,14 +3,14 @@ import { SORT_OPTIONS, type SortOption } from '@/lib/catalog';
 import type { Category } from '@/types/product';
 
 const FILTER_CLASS =
-  'min-h-11 font-semibold text-soft hover:text-ink aria-pressed:text-ink aria-pressed:shadow-[inset_0_-3px_0_currentColor]';
-const FIELD_CLASS = 'border-ink h-11 border-[1.5px] px-3';
+  'press min-h-12 rounded-full px-4 sm:px-5 font-semibold hover:bg-mist aria-pressed:bg-ink aria-pressed:text-paper';
+const FIELD_CLASS = 'border-ink h-12 rounded-full border-[1.5px] px-5';
 
 type CatalogControlsProps = {
   category: Category | null;
   isOnlyFavorites: boolean;
   favoritesCount: number;
-  query: string;
+  searchId: number;
   sort: SortOption;
   onCategoryChange: (category: Category | null) => void;
   onFavoritesToggle: () => void;
@@ -22,7 +22,7 @@ export function CatalogControls({
   category,
   isOnlyFavorites,
   favoritesCount,
-  query,
+  searchId,
   sort,
   onCategoryChange,
   onFavoritesToggle,
@@ -34,7 +34,7 @@ export function CatalogControls({
       <div
         role='group'
         aria-label={CATALOG.categoryLabel}
-        className='flex flex-wrap gap-x-6'
+        className='-mx-2 flex flex-wrap'
       >
         {[null, ...CATEGORIES].map(option => (
           <button
@@ -57,11 +57,12 @@ export function CatalogControls({
         </button>
       </div>
       <div className='flex flex-1 flex-wrap gap-3 sm:justify-end'>
-        <label className='min-w-44 flex-1 sm:max-w-64'>
+        <label className='min-w-36 flex-1 sm:max-w-64'>
           <span className='sr-only'>{CATALOG.searchLabel}</span>
           <input
+            key={searchId}
             type='search'
-            value={query}
+            defaultValue=''
             onChange={event => onQueryChange(event.target.value)}
             placeholder={CATALOG.searchPlaceholder}
             className={`${FIELD_CLASS} placeholder:text-soft w-full`}

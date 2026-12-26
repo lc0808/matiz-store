@@ -30,7 +30,7 @@ export function CartDrawer() {
       aria-labelledby='cart-title'
       onClose={closeDrawer}
       onClick={closeOnBackdrop}
-      className='drawer-enter bg-paper text-ink fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md'
+      className='drawer bg-paper text-ink fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-md'
     >
       <div className='flex min-h-full flex-col'>
         <div className='flex items-center justify-between px-6 py-4'>
@@ -57,7 +57,7 @@ export function CartDrawer() {
         ) : (
           <>
             <PaletteBar items={items} className='h-18' />
-            <ul className='grid flex-1 content-start gap-6 py-6 pr-6'>
+            <ul className='grid flex-1 content-start gap-6 px-6 py-6'>
               {items.map(item => (
                 <CartItemRow
                   key={`${item.product.slug}-${item.size}`}
@@ -70,7 +70,7 @@ export function CartDrawer() {
               <Link
                 href='/finalizar'
                 onClick={closeDrawer}
-                className='bg-ink text-paper grid min-h-13 place-items-center font-semibold transition-opacity hover:opacity-85'
+                className='bg-ink text-paper press grid min-h-13 place-items-center rounded-full font-semibold'
               >
                 {CART.checkout}
               </Link>

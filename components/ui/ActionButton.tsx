@@ -6,7 +6,7 @@ export function ActionButton({
 }: ComponentProps<'button'>) {
   return (
     <button
-      className={`bg-tone-ink text-tone min-h-13 px-7 font-semibold transition-opacity hover:opacity-85 ${className}`}
+      className={`press bg-tone-ink text-tone min-h-13 rounded-full px-7 font-semibold hover:opacity-90 ${className}`}
       {...props}
     />
   );

@@ -18,7 +18,7 @@ export function TextField({ id, label, error, ...props }: TextFieldProps) {
         id={id}
         aria-invalid={error !== undefined}
         aria-describedby={error ? errorId : undefined}
-        className={`bg-paper h-13 w-full border-[1.5px] px-4 ${error ? 'border-error' : 'border-ink'}`}
+        className={`bg-paper rounded-field h-13 w-full border-[1.5px] px-4 ${error ? 'border-error' : 'border-ink'}`}
         {...props}
       />
       {error && (

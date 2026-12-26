@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
+import { Cutout } from '@/components/product/Cutout';
 import { PRODUCT } from '@/content/site';
 import { useCart, useCartDrawer } from '@/hooks/useCart';
 import { formatPrice } from '@/lib/format';
@@ -9,7 +9,7 @@ import { getToneStyle } from '@/lib/tone';
 import type { CartItem } from '@/types/cart';
 
 const STEP_CLASS =
-  'grid size-11 place-items-center text-heading leading-none hover:bg-mist';
+  'press grid size-11 place-items-center rounded-full text-heading leading-none hover:bg-mist';
 
 export function CartItemRow({ product, size, quantity }: CartItem) {
   const { change } = useCart();
@@ -18,18 +18,11 @@ export function CartItemRow({ product, size, quantity }: CartItem) {
   return (
     <li
       style={getToneStyle(product.tone)}
-      className='grid grid-cols-[0.75rem_5rem_1fr_auto] items-start gap-4'
+      className='grid grid-cols-[5rem_1fr_auto] items-start gap-4'
     >
-      <span aria-hidden='true' className='bg-tone h-full' />
-      <Image
-        src={product.photo.src}
-        alt=''
-        width={160}
-        height={192}
-        sizes='80px'
-        className='h-24 w-20 object-cover'
-        style={{ objectPosition: product.photo.focus }}
-      />
+      <div className='bg-tone relative h-24 w-20 overflow-hidden'>
+        <Cutout product={product} sizes='96px' isDecorative />
+      </div>
       <div>
         <Link
           href={`/pecas/${product.slug}`}

@@ -21,12 +21,12 @@ export function FavoriteButton({
       aria-pressed={isFavorite}
       aria-label={`Favoritar ${product.name}`}
       onClick={() => toggle(product.slug)}
-      className={`grid size-13 place-items-center transition-transform active:scale-90 ${className}`}
+      className={`press grid size-13 shrink-0 place-items-center rounded-full ${className}`}
     >
       <svg
         viewBox='0 0 24 24'
         aria-hidden='true'
-        className={`size-6 stroke-current stroke-[1.8] ${isFavorite ? 'fill-current' : 'fill-none'}`}
+        className={`size-6 stroke-current stroke-[1.8] ${isFavorite ? 'heart-pop fill-current' : 'fill-none'}`}
       >
         <path d='M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z' />
       </svg>

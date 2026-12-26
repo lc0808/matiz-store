@@ -92,7 +92,7 @@ export function CheckoutForm({ onConfirm }: { onConfirm: () => void }) {
                 defaultChecked={index === 0}
                 className='peer absolute inset-0 cursor-pointer opacity-0'
               />
-              <span className='border-ink peer-checked:bg-ink peer-checked:text-paper grid h-13 place-items-center border-[1.5px] font-semibold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 hover:shadow-[inset_0_0_0_1px_currentColor]'>
+              <span className='border-ink peer-checked:bg-ink peer-checked:text-paper press grid h-13 place-items-center rounded-full border-[1.5px] font-semibold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 hover:shadow-[inset_0_0_0_1px_currentColor]'>
                 {option}
               </span>
             </label>

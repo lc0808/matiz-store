@@ -16,7 +16,6 @@ export const SITE = {
     alt: 'Loja Matiz com a Bota Âmbar em destaque e a régua com as cores do catálogo',
   },
   skipLink: 'Ir para o conteúdo',
-  catalogLink: 'Todas as peças',
   backLink: 'Voltar para a loja',
 };
 
@@ -24,6 +23,19 @@ export const HOME = {
   heading: 'Matiz, roupas e calçados escolhidos pela cor',
   rulerLabel: 'Escolha pela cor',
   detailsLink: 'Ver detalhes da peça',
+  previous: 'Cor anterior',
+  next: 'Próxima cor',
+};
+
+export const LOOK = {
+  id: 'look',
+  title: 'Três peças, uma paleta',
+  text: 'Troque cada parte pelas setas ou deixe que o tom decida por você.',
+  match: 'Combinar pelo tom',
+  shuffle: 'Sortear',
+  previous: 'Voltar em',
+  next: 'Avançar em',
+  total: 'O look completo:',
 };
 
 export const CATEGORIES: Category[] = ['Calçados', 'Camisetas', 'Calças'];
@@ -50,10 +62,16 @@ export const CATALOG = {
   reset: 'Ver todas as peças',
 };
 
+export const NAV_LINKS = [
+  { href: `/#${LOOK.id}`, label: 'Monte um look' },
+  { href: `/#${CATALOG.id}`, label: 'Todas as peças' },
+];
+
 export const PRODUCT = {
   sizeLabel: 'Tamanho',
   sizeError: 'Escolha um tamanho para adicionar.',
   addLabel: 'Adicionar à sacola',
+  added: 'Já está na sacola',
   lookTitle: 'Um look inteiro perto deste tom',
   lookTotal: 'As três peças juntas:',
 };
@@ -61,7 +79,6 @@ export const PRODUCT = {
 export const CART = {
   title: 'Sua paleta',
   button: 'Sacola',
-  open: 'Ver sacola',
   close: 'Fechar',
   subtotal: 'Peças',
   shipping: 'Frete',

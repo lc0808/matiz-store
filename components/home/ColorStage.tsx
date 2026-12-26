@@ -1,104 +1,131 @@
 'use client';
 
-import Image, { getImageProps } from 'next/image';
-import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { getImageProps } from 'next/image';
+import { useRef, type TouchEvent } from 'react';
 import { ColorRuler } from '@/components/home/ColorRuler';
-import { BuyForm } from '@/components/product/BuyForm';
-import { Price } from '@/components/product/Price';
+import { StageScene } from '@/components/home/StageScene';
+import { SiteHeader } from '@/components/layout/SiteHeader';
+import { Arrow } from '@/components/ui/Arrow';
+import { FloodPanel } from '@/components/ui/FloodPanel';
+import { RoundButton } from '@/components/ui/RoundButton';
 import { HOME } from '@/content/site';
 import { announce } from '@/hooks/useAnnouncement';
+import { useFlood } from '@/hooks/useFlood';
+import { usePointerDepth } from '@/hooks/usePointerDepth';
+import { getFloodOrigin } from '@/lib/flood';
 import { getToneStyle } from '@/lib/tone';
 import type { Product } from '@/types/product';
 
-const PHOTO_SIZES = '(min-width: 1024px) 53vw, 100vw';
-const PHOTO_QUALITY = 90;
+const SWIPE_DISTANCE = 48;
 
-function preloadPhoto({ photo }: Product) {
+function preloadCutout({ cutout }: Product) {
   const { props } = getImageProps({
-    src: photo.src,
+    src: cutout.src,
     alt: '',
-    fill: true,
-    sizes: PHOTO_SIZES,
-    quality: PHOTO_QUALITY,
+    width: cutout.width,
+    height: cutout.height,
+    sizes: '(min-width: 1024px) 54vw, 100vw',
+    quality: 90,
   });
   const image = new window.Image();
   image.sizes = props.sizes ?? '';
   image.srcset = props.srcSet ?? '';
 }
 
-type ColorStageProps = {
-  products: Product[];
-  initial: Product;
-  header: ReactNode;
-  children: ReactNode;
-};
+type ColorStageProps = { products: Product[]; initial: Product };
 
-export function ColorStage({
-  products,
-  initial,
-  header,
-  children,
-}: ColorStageProps) {
-  const [current, setCurrent] = useState(initial);
+export function ColorStage({ products, initial }: ColorStageProps) {
+  const stageRef = useRef<HTMLElement>(null);
+  const touchRef = useRef({ x: 0, y: 0 });
+  const { layers, current, show, settle } = useFlood(initial);
+  usePointerDepth(stageRef);
 
-  function handleSelect(product: Product) {
-    setCurrent(product);
+  function select(
+    product: Product,
+    trigger: Pick<Element, 'getBoundingClientRect'>
+  ) {
+    if (!stageRef.current) return;
+    show(
+      product,
+      getFloodOrigin(
+        trigger.getBoundingClientRect(),
+        stageRef.current.getBoundingClientRect()
+      )
+    );
     announce(product.name);
   }
 
+  function getNeighbor(step: number) {
+    const index = products.indexOf(current) + step;
+    return products[(index + products.length) % products.length];
+  }
+
+  function handleTouchStart({ touches }: TouchEvent) {
+    const touch = touches[0];
+    touchRef.current = { x: touch.clientX, y: touch.clientY };
+  }
+
+  function handleTouchEnd({ changedTouches }: TouchEvent) {
+    const touch = changedTouches[0];
+    const x = touch.clientX - touchRef.current.x;
+    const y = touch.clientY - touchRef.current.y;
+    if (Math.abs(x) < SWIPE_DISTANCE || Math.abs(x) < Math.abs(y) * 1.5) return;
+
+    select(getNeighbor(x < 0 ? 1 : -1), {
+      getBoundingClientRect: () =>
+        new DOMRect(x < 0 ? window.innerWidth : 0, touch.clientY),
+    });
+  }
+
   return (
-    <div
-      style={getToneStyle(current.tone)}
-      className='bg-tone text-tone-ink tone-shift'
-    >
-      {header}
-      <main id='conteudo'>
-        <h1 className='sr-only'>{HOME.heading}</h1>
-        <section
-          aria-label={HOME.rulerLabel}
-          className='stage-height grid grid-cols-[minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto]'
-        >
-          <div className='order-2 grid min-h-0 lg:order-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]'>
-            <div className='relative aspect-square max-h-[46svh] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:max-h-none'>
-              <Image
-                key={current.slug}
-                src={current.photo.src}
-                alt={current.photo.alt}
-                fill
-                priority={current === initial}
-                quality={PHOTO_QUALITY}
-                sizes={PHOTO_SIZES}
-                className={`object-cover ${current === initial ? '' : 'photo-enter'}`}
-                style={{ objectPosition: current.photo.focus }}
+    <>
+      <SiteHeader
+        tone={current.tone}
+        hasPaperBelow
+        isSolid={current.cutout.anchor === 'cover'}
+      />
+      <section
+        ref={stageRef}
+        aria-label={HOME.rulerLabel}
+        style={getToneStyle(current.tone)}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        className='relative h-svh min-h-152 touch-pan-y overflow-hidden select-none'
+      >
+        <div className='absolute inset-x-0 top-0 bottom-(--ruler)'>
+          <FloodPanel layers={layers} onSettle={settle}>
+            {(product, isEntering) => (
+              <StageScene
+                product={product}
+                isEntering={isEntering}
+                isInitial={product === initial && !isEntering}
               />
-            </div>
-            <div className='flex min-h-0 flex-col justify-end px-5 pt-5 pb-7 lg:px-8 lg:pt-4 lg:pb-8'>
-              <h2 className='condensed text-display'>{current.name}</h2>
-              <p className='text-lead mt-4 mb-4 max-w-120 text-pretty lg:mt-6 lg:mb-5'>
-                {current.description}
-              </p>
-              <Price product={current} className='text-heading mb-4' />
-              <BuyForm key={current.slug} product={current} />
-              <Link
-                href={`/pecas/${current.slug}`}
-                className='link mt-1 inline-flex min-h-11 items-center self-start font-semibold'
-              >
-                {HOME.detailsLink}
-              </Link>
-            </div>
-          </div>
-          <div className='order-1 min-w-0 lg:order-2'>
-            <ColorRuler
-              products={products}
-              current={current}
-              onSelect={handleSelect}
-              onPreview={preloadPhoto}
-            />
-          </div>
-        </section>
-        {children}
-      </main>
-    </div>
+            )}
+          </FloodPanel>
+        </div>
+        <div className='text-tone-ink pointer-events-none absolute inset-x-8 top-[46%] hidden justify-between transition-colors duration-300 *:pointer-events-auto lg:flex'>
+          <RoundButton
+            aria-label={HOME.previous}
+            onPointerEnter={() => preloadCutout(getNeighbor(-1))}
+            onClick={event => select(getNeighbor(-1), event.currentTarget)}
+          >
+            <Arrow direction='previous' />
+          </RoundButton>
+          <RoundButton
+            aria-label={HOME.next}
+            onPointerEnter={() => preloadCutout(getNeighbor(1))}
+            onClick={event => select(getNeighbor(1), event.currentTarget)}
+          >
+            <Arrow direction='next' />
+          </RoundButton>
+        </div>
+        <ColorRuler
+          products={products}
+          current={current}
+          onSelect={select}
+          onPreview={preloadCutout}
+        />
+      </section>
+    </>
   );
 }

@@ -15,7 +15,7 @@ export function OrderDone({ items }: { items: CartItem[] }) {
 
   return (
     <>
-      <PaletteBar items={items} className='h-[30svh]' />
+      <PaletteBar items={items} className='palette-grow h-[42svh]' />
       <PageMessage
         heading={
           <h1

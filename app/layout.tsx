@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { Instrument_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { CartDrawer } from '@/components/cart/CartDrawer';
-import { PaletteDock } from '@/components/cart/PaletteDock';
 import { LiveRegion } from '@/components/layout/LiveRegion';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SITE, SITE_URL } from '@/content/site';
@@ -47,7 +46,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {children}
         <SiteFooter />
-        <PaletteDock />
         <CartDrawer />
         <LiveRegion />
       </body>

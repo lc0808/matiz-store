@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { HOME } from '@/content/site';
 import { getToneStyle } from '@/lib/tone';
 import type { Product } from '@/types/product';
@@ -5,7 +6,7 @@ import type { Product } from '@/types/product';
 type ColorRulerProps = {
   products: Product[];
   current: Product;
-  onSelect: (product: Product) => void;
+  onSelect: (product: Product, trigger: Element) => void;
   onPreview: (product: Product) => void;
 };
 
@@ -19,9 +20,9 @@ export function ColorRuler({
     <div
       role='group'
       aria-label={HOME.rulerLabel}
-      className='flex h-14 min-w-0 lg:h-20'
+      className='absolute inset-x-0 bottom-0 flex h-(--ruler)'
     >
-      {products.map(product => {
+      {products.map((product, index) => {
         const isCurrent = product === current;
 
         return (
@@ -30,13 +31,18 @@ export function ColorRuler({
             type='button'
             aria-pressed={isCurrent}
             aria-label={product.name}
-            onClick={() => onSelect(product)}
+            onClick={event => onSelect(product, event.currentTarget)}
             onPointerEnter={() => onPreview(product)}
             onFocus={() => onPreview(product)}
-            style={getToneStyle(product.tone)}
-            className={`bg-tone text-tone-ink min-w-0 basis-0 overflow-hidden text-left font-semibold whitespace-nowrap -outline-offset-6 transition-[flex-grow] duration-400 ease-(--ease-out) ${
+            style={
+              {
+                ...getToneStyle(product.tone),
+                '--delay': `${Math.round(Math.sqrt(index) * 110)}ms`,
+              } as CSSProperties
+            }
+            className={`swatch-enter bg-tone text-tone-ink min-w-0 basis-0 overflow-hidden text-left font-semibold whitespace-nowrap -outline-offset-6 transition-[flex-grow] duration-500 ease-(--ease-out) ${
               isCurrent
-                ? 'grow-[2.5] shadow-[inset_0_0.375rem_0_currentColor] lg:grow-[4.2]'
+                ? 'grow-[2.5] shadow-[inset_0_0.375rem_0_currentColor] lg:grow-[4]'
                 : 'grow hover:grow-[1.8]'
             }`}
           >
