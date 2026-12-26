@@ -10,7 +10,8 @@ O [ecommerce-frontend](https://github.com/lc0808/ecommerce-frontend) segue um pr
 
 ## O que dá para fazer
 
-- Percorrer o catálogo por uma régua com as 15 cores
+- Percorrer o catálogo por uma régua com as 15 cores: a nova cor se espalha a partir do toque
+- Montar um look em três painéis, combinando pelo tom ou por sorteio
 - Filtrar por categoria, buscar sem se preocupar com acentos e ordenar por cor ou preço
 - Adicionar uma peça com um toque no tamanho, sem sair do catálogo
 - Guardar favoritas e manter a sacola depois de fechar a página
@@ -44,9 +45,19 @@ Em produção, defina `NEXT_PUBLIC_SITE_URL` com o endereço do site.
 
 - `content/`: catálogo e textos
 - `lib/`: regras puras da loja, com testes
-- `hooks/`: sacola e favoritas, salvas no navegador
+- `hooks/`: sacola e favoritas, salvas no navegador, e o estado das animações
 - `components/`: interface, separada por área
 - `app/`: páginas
+
+## Movimento
+
+As animações usam só CSS, a Web Animations API e o `ViewTransition` do React, sem biblioteca extra. Quem pede menos movimento ao sistema vê trocas simples, sem deslocamento.
+
+No catálogo, a foto original abre em círculo ao passar o mouse, e só depois de carregada. O círculo parte de 0,01% e não de 0%, porque o navegador não carrega imagens totalmente recortadas.
+
+Os recortes em `public/cutouts/` foram feitos a partir das mesmas fotos de `public/products/`.
+
+## Cores
 
 As cores de cada peça ficam em `content/products.ts`, e um teste garante que o texto sobre elas tenha contraste mínimo de 4,5:1.
 
