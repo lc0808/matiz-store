@@ -20,6 +20,13 @@ export const PRODUCTS: Product[] = [
     details: ['Salto fino', 'Bordado floral', 'Bico fino'],
     sizes: HEEL_SIZES,
     tone: { background: '#a8122f', ink: '#ffffff' },
+    word: { text: 'Bordado', width: 2.72 },
+    cutout: {
+      src: '/cutouts/scarpin-bordado.webp',
+      width: 856,
+      height: 504,
+      anchor: 'floor',
+    },
     photo: {
       src: '/products/scarpin-bordado.webp',
       alt: 'Scarpin vermelho com bordado floral',
@@ -36,6 +43,13 @@ export const PRODUCTS: Product[] = [
     details: ['Algodão', 'Estampa nas costas', 'Corte amplo'],
     sizes: SHIRT_SIZES,
     tone: { background: '#cf1a5b', ink: '#ffffff' },
+    word: { text: 'Sem Planos', width: 3.61 },
+    cutout: {
+      src: '/cutouts/camiseta-sem-planos.webp',
+      width: 1054,
+      height: 1663,
+      anchor: 'bottom',
+    },
     photo: {
       src: '/products/camiseta-sem-planos.webp',
       alt: 'Pessoa de costas com camiseta rosa-choque escrita No plans for summer',
@@ -53,6 +67,13 @@ export const PRODUCTS: Product[] = [
     details: ['Algodão', 'Corte reto', 'Gola careca'],
     sizes: SHIRT_SIZES,
     tone: { background: '#ff93a2', ink: '#24090f' },
+    word: { text: 'Chiclete', width: 2.62 },
+    cutout: {
+      src: '/cutouts/camiseta-chiclete.webp',
+      width: 942,
+      height: 1700,
+      anchor: 'bottom',
+    },
     photo: {
       src: '/products/camiseta-chiclete.webp',
       alt: 'Pessoa de boné com camiseta rosa',
@@ -69,6 +90,13 @@ export const PRODUCTS: Product[] = [
     details: ['Solado vazado', 'Alça traseira', 'Cabedal leve'],
     sizes: SHOE_SIZES,
     tone: { background: '#e8948a', ink: '#1c0f0d' },
+    word: { text: 'Lima', width: 1.48 },
+    cutout: {
+      src: '/cutouts/tenis-lima.webp',
+      width: 1008,
+      height: 734,
+      anchor: 'floor',
+    },
     photo: {
       src: '/products/tenis-lima.webp',
       alt: 'Tênis verde e amarelo de solado vazado',
@@ -84,6 +112,13 @@ export const PRODUCTS: Product[] = [
     details: ['Algodão encorpado', 'Corte reto', 'Gola careca'],
     sizes: SHIRT_SIZES,
     tone: { background: '#a4553d', ink: '#ffffff' },
+    word: { text: 'Argila', width: 1.84 },
+    cutout: {
+      src: '/cutouts/camiseta-argila.webp',
+      width: 827,
+      height: 1700,
+      anchor: 'bottom',
+    },
     photo: {
       src: '/products/camiseta-argila.webp',
       alt: 'Pessoa de braços cruzados com camiseta marrom',
@@ -101,6 +136,13 @@ export const PRODUCTS: Product[] = [
     details: ['Cano alto', 'Solado de borracha', 'Cadarço encerado'],
     sizes: SHOE_SIZES,
     tone: { background: '#f2a516', ink: '#17130c' },
+    word: { text: 'Âmbar', width: 2.12 },
+    cutout: {
+      src: '/cutouts/bota-ambar.webp',
+      width: 1319,
+      height: 1239,
+      anchor: 'floor',
+    },
     photo: {
       src: '/products/bota-ambar.webp',
       alt: 'Par de botas amarelas de cano alto',
@@ -117,6 +159,13 @@ export const PRODUCTS: Product[] = [
     details: ['Algodão', 'Estampa frontal', 'Corte solto'],
     sizes: SHIRT_SIZES,
     tone: { background: '#efcf57', ink: '#1d1804' },
+    word: { text: 'Arcade', width: 2.25 },
+    cutout: {
+      src: '/cutouts/camiseta-arcade.webp',
+      width: 931,
+      height: 1700,
+      anchor: 'bottom',
+    },
     photo: {
       src: '/products/camiseta-arcade.webp',
       alt: 'Pessoa de óculos escuros com camiseta amarela estampada',
@@ -134,6 +183,13 @@ export const PRODUCTS: Product[] = [
     details: ['Veludo cotelê', 'Pregas frontais', 'Cintura alta'],
     sizes: PANTS_SIZES,
     tone: { background: '#a9ae69', ink: '#181a08' },
+    word: { text: 'Oliva', width: 1.55 },
+    cutout: {
+      src: '/cutouts/calca-oliva.webp',
+      width: 1375,
+      height: 1605,
+      anchor: 'float',
+    },
     photo: {
       src: '/products/calca-oliva.webp',
       alt: 'Quatro mãos esticando uma calça verde-oliva',
@@ -150,6 +206,13 @@ export const PRODUCTS: Product[] = [
     details: ['Bolsos laterais', 'Punho elástico', 'Corte solto'],
     sizes: PANTS_SIZES,
     tone: { background: '#66653f', ink: '#ffffff' },
+    word: { text: 'Musgo', width: 2.21 },
+    cutout: {
+      src: '/cutouts/cargo-musgo.webp',
+      width: 548,
+      height: 1700,
+      anchor: 'floor',
+    },
     photo: {
       src: '/products/cargo-musgo.webp',
       alt: 'Pessoa com calça cargo verde ao lado de uma planta',
@@ -165,6 +228,13 @@ export const PRODUCTS: Product[] = [
     details: ['Algodão', 'Corte reto', 'Gola careca'],
     sizes: SHIRT_SIZES,
     tone: { background: '#e9dfd0', ink: '#1d1913' },
+    word: { text: 'Giz', width: 0.98 },
+    cutout: {
+      src: '/cutouts/camiseta-giz.webp',
+      width: 925,
+      height: 1474,
+      anchor: 'bottom',
+    },
     photo: {
       src: '/products/camiseta-giz.webp',
       alt: 'Pessoa sentada em cadeira de vime com camiseta branca',
@@ -181,6 +251,13 @@ export const PRODUCTS: Product[] = [
     details: ['Bolso diagonal', 'Tecido mesclado', 'Cós alto'],
     sizes: PANTS_SIZES,
     tone: { background: '#4f6064', ink: '#ffffff' },
+    word: { text: 'Grafite', width: 2.15 },
+    cutout: {
+      src: '/cutouts/calca-grafite.webp',
+      width: 1400,
+      height: 1184,
+      anchor: 'cover',
+    },
     photo: {
       src: '/products/calca-grafite.webp',
       alt: 'Mão no bolso de uma calça cinza',
@@ -201,6 +278,13 @@ export const PRODUCTS: Product[] = [
     ],
     sizes: SHOE_SIZES,
     tone: { background: '#0d4f55', ink: '#ffffff' },
+    word: { text: 'Noturna', width: 2.58 },
+    cutout: {
+      src: '/cutouts/chuteira-noturna.webp',
+      width: 911,
+      height: 473,
+      anchor: 'floor',
+    },
     photo: {
       src: '/products/chuteira-noturna.webp',
       alt: 'Par de chuteiras pretas com faixas laranja',
@@ -217,6 +301,13 @@ export const PRODUCTS: Product[] = [
     details: ['Nobuck', 'Perfil baixo', 'Palmilha macia'],
     sizes: SHOE_SIZES,
     tone: { background: '#1d6678', ink: '#ffffff' },
+    word: { text: 'Areia', width: 1.62 },
+    cutout: {
+      src: '/cutouts/tenis-areia.webp',
+      width: 355,
+      height: 944,
+      anchor: 'top',
+    },
     photo: {
       src: '/products/tenis-areia.webp',
       alt: 'Mão segurando um par de tênis bege pelo cadarço',
@@ -232,6 +323,13 @@ export const PRODUCTS: Product[] = [
     details: ['Corte justo', 'Cintura média', 'Barra para dobrar'],
     sizes: PANTS_SIZES,
     tone: { background: '#27457f', ink: '#ffffff' },
+    word: { text: 'Índigo', width: 2.04 },
+    cutout: {
+      src: '/cutouts/jeans-indigo.webp',
+      width: 820,
+      height: 1700,
+      anchor: 'top',
+    },
     photo: {
       src: '/products/jeans-indigo.webp',
       alt: 'Pessoa com calça jeans azul-escura',
@@ -247,6 +345,13 @@ export const PRODUCTS: Product[] = [
     details: ['Kit com 3 calças', 'Três lavagens', 'Corte reto'],
     sizes: PANTS_SIZES,
     tone: { background: '#a9bbdd', ink: '#0f1626' },
+    word: { text: 'Jeans', width: 1.73 },
+    cutout: {
+      src: '/cutouts/trio-jeans.webp',
+      width: 1357,
+      height: 1374,
+      anchor: 'float',
+    },
     photo: {
       src: '/products/trio-jeans.webp',
       alt: 'Três calças jeans no ar',
